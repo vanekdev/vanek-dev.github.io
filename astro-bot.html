@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astrology Bot — кейс | Ванёк.dev</title>
+
+    <meta name="description" content="Кейс Astrology Bot: Telegram-бот для астролога Елены Козелковой. Каталог разборов, заявки, оплата, асинхронные консультации.">
+
+    <meta property="og:title" content="Astrology Bot — кейс">
+    <meta property="og:description" content="Telegram-бот для астролога: каталог разборов, заявки, оплата.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://vanek-dev.netlify.app/projects/astro-bot.html">
+    <meta property="og:image" content="https://vanek-dev.netlify.app/og-image.png">
+
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../case.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="case-page">
+
+    <!-- КУРСОР -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">ВАНЁК<span>.dev</span></a>
+            <div class="nav-links">
+                <a href="../index.html#services">Услуги</a>
+                <a href="../index.html#portfolio">Проекты</a>
+                <a href="../index.html#contact">Контакты</a>
+                <a href="https://t.me/clown783" class="nav-btn nav-pulse" target="_blank">Написать</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ХЛЕБНЫЕ КРОШКИ -->
+    <div class="breadcrumbs">
+        <a href="../index.html">Главная</a>
+        <span>/</span>
+        <a href="../index.html#portfolio">Проекты</a>
+        <span>/</span>
+        <span class="current">Astrology Bot</span>
+    </div>
+
+    <!-- ОБЛОЖКА -->
+    <section class="case-hero">
+        <div class="case-hero-bg"></div>
+        <div class="case-hero-content">
+            <span class="project-tag">Bot + Payments</span>
+            <h1>Astrology Bot</h1>
+            <p class="case-hero-desc">Telegram-бот для астролога Елены Козелковой: каталог разборов, заявки, оплата и асинхронные консультации в одном месте.</p>
+            <div class="project-tech">
+                <span>Python</span><span>aiogram</span><span>SQLite</span><span>Robokassa</span>
+            </div>
+            <div class="case-hero-buttons">
+                <a href="https://t.me/clown783" class="btn" target="_blank">Заказать похожий проект</a>
+                <a href="../index.html#portfolio" class="btn btn-outline">Все проекты</a>
+            </div>
+        </div>
+        <div class="case-hero-mockup">
+            <div class="phone">
+                <div class="phone-screen">
+                    <img src="img/astro-bot-menu.jpg" alt="Astrology Bot — меню" class="phone-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОПИСАНИЕ -->
+    <section class="case-section reveal">
+        <h2>Описание проекта</h2>
+        <p>Astrology Bot — это Telegram-бот для астролога Елены Козелковой. Клиент выбирает разбор из каталога, оставляет заявку, оплачивает и получает консультацию в удобное время. Все консультации асинхронные: клиент оставляет заявку, астролог готовит разбор, бот уведомляет о статусе.</p>
+    </section>
+
+    <!-- ПРОБЛЕМА → РЕШЕНИЕ → РЕЗУЛЬТАТ -->
+    <section class="case-section reveal">
+        <h2>Проблема → Решение → Результат</h2>
+        <div class="psr-grid">
+
+            <div class="psr-card">
+                <div class="psr-icon">⚠️</div>
+                <h3>Проблема</h3>
+                <p>Заявки терялись в личке, оплата и запись велись вручную, а клиенту было непонятно, какие разборы есть и сколько они стоят.</p>
+            </div>
+
+            <div class="psr-card">
+                <div class="psr-icon">⚡</div>
+                <h3>Решение</h3>
+                <p>Сделали бота с каталогом разборов, заявками, оплатой через Robokassa и разделом «Мои заявки». Клиент видит статус, астролог получает уведомления.</p>
+            </div>
+
+            <div class="psr-card">
+                <div class="psr-icon">🚀</div>
+                <h3>Результат</h3>
+                <p>Заявки и оплата автоматизированы, клиент выбирает разбор за пару кликов, а астролог тратит время только на консультации.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- СКРИНШОТЫ ИНТЕРФЕЙСА -->
+    <section class="case-section reveal" id="screenshots">
+        <h2>Скриншоты интерфейса</h2>
+        <p>Бот → каталог: в меню — разделы, в каталоге — все разборы с ценами.</p>
+
+        <div class="look-grid">
+
+            <div class="look-card">
+                <div class="look-badge">🤖 Astrology Bot</div>
+                <div class="look-frame">
+                    <img src="img/astro-bot-menu.jpg" alt="Astrology Bot — меню" class="look-img">
+                </div>
+                <p class="look-caption">Бот: приветствие и меню — каталог, оплата, мои заявки</p>
+            </div>
+
+            <div class="look-arrow">→</div>
+
+            <div class="look-card">
+                <div class="look-badge">📋 Каталог разборов</div>
+                <div class="look-frame">
+                    <img src="img/astro-bot-catalog.jpg" alt="Astrology Bot — каталог" class="look-img">
+                </div>
+                <p class="look-caption">Каталог: разборы с ценами — от экспресс-разбора до натальной карты</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ФУНКЦИОНАЛ -->
+    <section class="case-section reveal">
+        <h2>Реализованный функционал</h2>
+        <div class="case-features">
+            <div class="case-feature"><span>📋</span><div><strong>Каталог разборов</strong><p>Список услуг с ценами: экспресс-разбор, ядро личности, Венера, Соляр, натальная карта ребёнка и др.</p></div></div>
+            <div class="case-feature"><span>📝</span><div><strong>Заявки</strong><p>Клиент выбирает разбор и оставляет заявку прямо в боте.</p></div></div>
+            <div class="case-feature"><span>💳</span><div><strong>Оплата</strong><p>Онлайн-оплата через Robokassa, статус платежа в боте.</p></div></div>
+            <div class="case-feature"><span>📬</span><div><strong>Мои заявки</strong><p>История заявок и статусы — в одном разделе.</p></div></div>
+            <div class="case-feature"><span>💬</span><div><strong>Связаться с автором</strong><p>Быстрый переход в личку к астрологу.</p></div></div>
+            <div class="case-feature"><span>🔔</span><div><strong>Уведомления</strong><p>Астролог получает уведомления о новых заявках и оплатах.</p></div></div>
+        </div>
+    </section>
+
+    <!-- ТЕХНОЛОГИИ -->
+    <section class="case-section reveal">
+        <h2>Использованные технологии</h2>
+        <div class="project-tech">
+            <span>Python</span><span>aiogram 3</span><span>SQLite</span><span>Robokassa</span><span>HTML/CSS/JS</span>
+        </div>
+    </section>
+
+    <!-- ИТОГ -->
+    <section class="case-section reveal">
+        <h2>Итог проекта</h2>
+        <div class="case-results">
+            <div class="case-result"><span class="result-number">24/7</span><span class="result-label">приём заявок</span></div>
+            <div class="case-result"><span class="result-number">0</span><span class="result-label">ручной записи</span></div>
+            <div class="case-result"><span class="result-number">auto</span><span class="result-label">оплата и статусы</span></div>
+        </div>
+        <p>Клиент выбирает разбор, оставляет заявку и оплачивает в боте. Астролог получает уведомления и готовит консультацию в удобное время. Ручная работа сведена к нулю.</p>
+    </section>
+
+    <!-- CTA -->
+    <section class="case-cta reveal">
+        <h2>Нужен похожий проект?</h2>
+        <p>Напиши в Telegram — обсудим задачу, сроки и стоимость.</p>
+        <a href="https://t.me/clown783" class="btn btn-large" target="_blank">Заказать похожий проект</a>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="footer-links">
+            <a href="../index.html">Главная</a>
+            <a href="https://t.me/clown783" target="_blank">Telegram</a>
+            <a href="https://t.me/vanek_dev" target="_blank">Канал</a>
+            <a href="https://kwork.ru/user/vanek_dev" target="_blank">Kwork</a>
+            <a href="https://www.avito.ru/user/c161481f12a6cf959d0532075dd729a0/profile" target="_blank">Авито</a>
+        </div>
+        <p>© 2026 Ванёк · Сделано с ❤️ и AI</p>
+    </footer>
+
+    <script src="../case-cursor.js"></script>
+</body>
+</html>

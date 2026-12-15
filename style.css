@@ -76,7 +76,7 @@ h3 { font-size: 24px; margin-bottom: 15px; font-weight: 700; }
 }
 .preloader-text span { display: block; min-height: 1.5em; }
 
-/* КУРСОР */
+/* КУРСОР — ТОЛЬКО ТОЧКА */
 .cursor-dot {
     position: fixed;
     width: 8px; height: 8px;
@@ -86,22 +86,10 @@ h3 { font-size: 24px; margin-bottom: 15px; font-weight: 700; }
     z-index: 99999;
     transform: translate(-50%, -50%);
     box-shadow: 0 0 10px #00ff88;
-    transition: transform 0.1s ease;
 }
+
 .cursor-ring {
-    position: fixed;
-    width: 36px; height: 36px;
-    border: 1.5px solid #00ff88;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 99998;
-    transform: translate(-50%, -50%);
-    transition: width 0.25s ease, height 0.25s ease, background 0.25s ease;
-    box-shadow: 0 0 15px rgba(0,255,136,0.4);
-}
-.cursor-ring.hover {
-    width: 60px; height: 60px;
-    background: rgba(0,255,136,0.15);
+    display: none;
 }
 
 /* НАВИГАЦИЯ */

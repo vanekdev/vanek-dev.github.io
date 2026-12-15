@@ -19,18 +19,20 @@ function typeText(el, text, speed, callback) {
     }, speed);
 }
 
-if (!sessionStorage.getItem('preloaderShown')) {
-    typeText(line1, '> Инициализация...', 60, () => {
-        typeText(line2, '> Доступ разрешен', 60, () => {
-            setTimeout(() => {
-                preloader.classList.add('hidden');
-                sessionStorage.setItem('preloaderShown', 'true');
-                setTimeout(() => preloader.remove(), 600);
-            }, 600);
+if (preloader) {
+    if (!sessionStorage.getItem('preloaderShown')) {
+        typeText(line1, '> Инициализация...', 60, () => {
+            typeText(line2, '> Доступ разрешен', 60, () => {
+                setTimeout(() => {
+                    preloader.classList.add('hidden');
+                    sessionStorage.setItem('preloaderShown', 'true');
+                    setTimeout(() => preloader.remove(), 600);
+                }, 600);
+            });
         });
-    });
-} else {
-    preloader.remove();
+    } else {
+        preloader.remove();
+    }
 }
 
 // ==========================================
@@ -38,61 +40,68 @@ if (!sessionStorage.getItem('preloaderShown')) {
 // ==========================================
 
 const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
+if (canvas) {
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
 
-const particles = [];
-const particleCount = 80;
+    const particles = [];
+    const particleCount = 80;
 
-class Particle {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.5;
-        this.speedX = Math.random() * 0.5 - 0.25;
-        this.speedY = Math.random() * 0.5 - 0.25;
-        this.opacity = Math.random() * 0.5 + 0.2;
-    }
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        if (this.x > canvas.width) this.x = 0;
-        if (this.x < 0) this.x = canvas.width;
-        if (this.y > canvas.height) this.y = 0;
-        if (this.y < 0) this.y = canvas.height;
-    }
-    draw() {
-        ctx.fillStyle = `rgba(0,255,136,${this.opacity})`;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-    }
-}
-
-for (let i = 0; i < particleCount; i++) particles.push(new Particle());
-
-function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-            const dx = particles[i].x - particles[j].x;
-            const dy = particles[i].y - particles[j].y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            if (distance < 120) {
-                ctx.strokeStyle = `rgba(0,255,136,${0.1 * (1 - distance / 120)})`;
-                ctx.lineWidth = 0.5;
-                ctx.beginPath();
-                ctx.moveTo(particles[i].x, particles[i].y);
-                ctx.lineTo(particles[j].x, particles[j].y);
-                ctx.stroke();
-            }
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5;
+            this.speedX = Math.random() * 0.5 - 0.25;
+            this.speedY = Math.random() * 0.5 - 0.25;
+            this.opacity = Math.random() * 0.5 + 0.2;
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x > canvas.width) this.x = 0;
+            if (this.x < 0) this.x = canvas.width;
+            if (this.y > canvas.height) this.y = 0;
+            if (this.y < 0) this.y = canvas.height;
+        }
+        draw() {
+            ctx.fillStyle = `rgba(0,255,136,${this.opacity})`;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
         }
     }
-    particles.forEach(p => { p.update(); p.draw(); });
-    requestAnimationFrame(animateParticles);
+
+    for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 120) {
+                    ctx.strokeStyle = `rgba(0,255,136,${0.1 * (1 - distance / 120)})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
 }
-animateParticles();
 
 // ==========================================
 // 3. REVEAL-АНИМАЦИИ
@@ -166,34 +175,16 @@ window.addEventListener('scroll', () => {
 });
 
 // ==========================================
-// 7. КУРСОР (точка + кольцо)
+// 7. КУРСОР — ТОЛЬКО ТОЧКА (без задержки)
 // ==========================================
 
 const cursorDot = document.querySelector('.cursor-dot');
-const cursorRing = document.querySelector('.cursor-ring');
-
-let mouseX = 0, mouseY = 0;
-let ringX = 0, ringY = 0;
 
 document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    cursorDot.style.left = mouseX + 'px';
-    cursorDot.style.top = mouseY + 'px';
-});
-
-function animateRing() {
-    ringX += (mouseX - ringX) * 0.5;
-    ringY += (mouseY - ringY) * 0.5;
-    cursorRing.style.left = ringX + 'px';
-    cursorRing.style.top = ringY + 'px';
-    requestAnimationFrame(animateRing);
-}
-animateRing();
-
-document.querySelectorAll('a, button, .btn, .calc-base, .calc-option').forEach(el => {
-    el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+    if (cursorDot) {
+        cursorDot.style.left = e.clientX + 'px';
+        cursorDot.style.top = e.clientY + 'px';
+    }
 });
 
 // ==========================================
@@ -212,6 +203,7 @@ let phraseIndex = 0, charIndex = 0;
 const terminalEl = document.getElementById('terminal-text');
 
 function typeTerminal() {
+    if (!terminalEl) return;
     if (phraseIndex >= phrases.length) {
         phraseIndex = 0;
         terminalEl.textContent = '';
@@ -255,6 +247,7 @@ function animateNumber(el, from, to, duration = 400) {
 }
 
 function updateCalc() {
+    if (!calcTotalEl) return;
     let total = 0;
     let activeBlocks = 0;
     const selectedItems = [];
@@ -295,33 +288,39 @@ function updateCalc() {
 
     if (hasDiscount) {
         finalTotal = Math.round(total * 0.9);
-        calcDiscountEl.style.display = 'block';
-        calcDiscountEl.textContent = `Скидка за комплекс: −${(total - finalTotal).toLocaleString('ru-RU')} ₽ (10%)`;
+        if (calcDiscountEl) {
+            calcDiscountEl.style.display = 'block';
+            calcDiscountEl.textContent = `Скидка за комплекс: −${(total - finalTotal).toLocaleString('ru-RU')} ₽ (10%)`;
+        }
     } else {
-        calcDiscountEl.style.display = 'none';
+        if (calcDiscountEl) calcDiscountEl.style.display = 'none';
     }
 
     animateNumber(calcTotalEl, currentTotal, finalTotal);
     currentTotal = finalTotal;
 
-    if (finalTotal > 0) {
-        calcBtn.classList.remove('btn-disabled');
-        calcBtn.removeAttribute('disabled');
-        const text = `Привет! Хочу ${selectedItems.join(', ')}, примерно ${finalTotal.toLocaleString('ru-RU')} ₽. Посчитаешь точно?`;
-        calcBtn.href = `https://t.me/clown783?text=${encodeURIComponent(text)}`;
-    } else {
-        calcBtn.classList.add('btn-disabled');
-        calcBtn.setAttribute('disabled', 'true');
-        calcBtn.href = '#';
+    if (calcBtn) {
+        if (finalTotal > 0) {
+            calcBtn.classList.remove('btn-disabled');
+            calcBtn.removeAttribute('disabled');
+            const text = `Привет! Хочу ${selectedItems.join(', ')}, примерно ${finalTotal.toLocaleString('ru-RU')} ₽. Посчитаешь точно?`;
+            calcBtn.href = `https://t.me/clown783?text=${encodeURIComponent(text)}`;
+        } else {
+            calcBtn.classList.add('btn-disabled');
+            calcBtn.setAttribute('disabled', 'true');
+            calcBtn.href = '#';
+        }
     }
 }
 
-calcCards.forEach(card => {
-    card.querySelectorAll('input').forEach(input => {
-        input.addEventListener('change', updateCalc);
+if (calcCards.length) {
+    calcCards.forEach(card => {
+        card.querySelectorAll('input').forEach(input => {
+            input.addEventListener('change', updateCalc);
+        });
     });
-});
-updateCalc();
+    updateCalc();
+}
 
 // ==========================================
 // 10. 3D-НАКЛОН КАРТОЧЕК
@@ -450,10 +449,13 @@ if (typeof THREE !== 'undefined' && globeCanvas && window.innerWidth > 768) {
 }
 
 // ==========================================
-// 12. РЕСАЙЗ
+// 12. РЕСАЙЗ (для canvas частиц — если он есть)
 // ==========================================
 
 window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const c = document.getElementById('particles');
+    if (c) {
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+    }
 });
